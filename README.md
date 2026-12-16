@@ -3,7 +3,7 @@
 I'm forgetful, especially during presentations and interviews. I usually know the thing, I just
 don't remember to say it until the call is over.
 
-Robin is a small Mac app that helps me with that. It listens to the call and shows short hints in a
+Robin is a small Mac app that helps me with that. It listens to the call and sees the active windows and where the mouse is, and shows short hints in a
 little floating window: the question I was just asked, a few keywords to get me going, and things I
 may be leaving out while I talk.
 
