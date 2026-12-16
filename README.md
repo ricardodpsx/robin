@@ -1,13 +1,16 @@
 # Robin
 
-I'm forgetful, especially during presentations and interviews. I usually know the thing, I just
-don't remember to say it until the call is over.
+I'm forgetful, especially during presentations, meetings and interviews. I usually know the thing, I
+just don't remember to say it until the call is over.
 
 Robin is a small Mac app that helps me with that. It listens to the call and sees the active windows and where the mouse is, and shows short hints in a
 little floating window: the question I was just asked, a few keywords to get me going, and things I
 may be leaving out while I talk.
 
 <img src="docs/overlay-presentation.png" width="408" alt="The Robin overlay, showing a question, short answer hints, a don't-forget reminder and a question to ask back">
+
+**The hints are very short and focus on keywords, so you still need to know what you're talking about.
+If you want a full answer handed to you, this isn't the right app.**
 
 ## What it shows
 
@@ -17,8 +20,6 @@ may be leaving out while I talk.
 - **Don't forget**: it listens to my answer too, and points out something I haven't mentioned, a part
   of the question I skipped, or a big mistake.
 - **Ask back**: sometimes, a question worth asking them.
-
-The hints are a few words each, on purpose. They're there to jog my memory, not to be read out loud.
 
 ## Getting it running
 
@@ -82,7 +83,7 @@ is handy if the questions are about some code or a slide.
   Robin doesn't save recordings or transcripts, but it does keep the summary of your context files in
   `~/.config/robin/cache`.
 - **Other people**: it listens to them too, so check the rules about that where you live, and whether
-  the interview or meeting is fine with this kind of help. Robin doesn't hide from screen sharing.
+  the meeting or interview is fine with this kind of help. Robin doesn't hide from screen sharing.
 - **Cost**: you pay for the API usage. Fast mode gets the hints out sooner, for about twice the price.
 - **Mistakes**: it can be wrong or mishear things.
 
@@ -115,7 +116,7 @@ In `~/.config/robin/config.json`. Only `apiKey` is required.
 | `effort` | `low` | Higher thinks more, but takes longer |
 | `fast` | `false` | Start with fast mode on (Opus only) |
 | `prepModel` | `claude-opus-5-5` | Model that reads your context files |
-| `situation` | `auto` | `interview`, `presentation` or `meeting` |
+| `situation` | `auto` | `presentation`, `meeting` or `interview` |
 | `aboutMe` | | Something about you that's always included |
 | `screenshots` | `off` | `active` (the window you're using) or `call` |
 | `screenshotMaxDimension` | `1280` | Longest side of the screenshots, in pixels |
