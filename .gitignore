@@ -1,0 +1,8 @@
+.build/
+build/
+.env
+evals/traces/
+evals/robin-eval
+evals/audio-cache/
+.DS_Store
+.env.*

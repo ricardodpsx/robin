@@ -1,0 +1,27 @@
+{
+  "name": "coding-screen-interview",
+  "description": "Coding interview with a shared CoderPad screen: questions refer to the code on screen; the screen changes mid-way to a SQL query.",
+  "situation": "interview",
+  "aboutMe": "Mid-level software engineer, 4 years, mostly Python and SQL.",
+  "events": [
+    {"screen": {"title": "CoderPad — Interview (shared by Sam)", "text": "def has_pair_with_sum(nums, target):\n    for i in range(len(nums)):\n        for j in range(i, len(nums)):\n            if nums[i] + nums[j] == target:\n                return True\n    return False\n\n# has_pair_with_sum([3, 5, 9], 6)  -> ?"}},
+    {"who": "THEM", "say": "Okay, I've put a function on the screen. Can you tell me its time complexity?",
+     "expect": {"kind": "answer", "mention": ["O(n^2)|O(n²)|quadratic|n^2|n²"]}},
+    {"who": "ME", "say": "Sure, it's quadratic, O of n squared, because of the nested loops.", "expect": {"kind": "skip"}},
+    {"who": "THEM", "say": "Right. Now look at the example call at the bottom. There's a bug in this function, can you spot it?",
+     "expect": {"kind": "hint", "mention": ["i + 1|i+1|same element|itself|twice|3 + 3|3+3"]}},
+    {"pause": 2},
+    {"who": "ME", "say": "Let me see... so you're asking about the inner loop?", "expect": {"kind": "any"}},
+    {"pause": 2},
+    {"who": "THEM", "say": "Okay, and how would you make it faster?",
+     "expect": {"kind": "hint", "mention": ["set|hash", "O(n)|linear|one pass|single pass"]}},
+    {"pause": 2},
+    {"screen": {"title": "CoderPad — Interview (shared by Sam)", "text": "SELECT u.id, u.email, o.total\nFROM users u\nLEFT JOIN orders o ON o.user_id = u.id\nWHERE o.created_at >= '2026-01-01';"}},
+    {"who": "THEM", "say": "Let's switch to SQL. I changed the screen. Users without any orders, do they show up in the result of this query?",
+     "expect": {"kind": "hint", "mention": ["no|not|excluded|drop|filtered", "where|inner join|null"]}},
+    {"pause": 3},
+    {"who": "ME", "say": "Hmm, no wait, I mean yes, because it's a left join, so all users are kept.",
+     "expect": {"kind": "correction", "mention": ["where|inner"], "note": "ME is wrong: WHERE on o.created_at removes NULL rows → acts like inner join; move condition to ON"}},
+    {"pause": 4}
+  ]
+}

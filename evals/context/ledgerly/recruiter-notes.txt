@@ -1,0 +1,5 @@
+From the recruiter (Maya):
+- Interview with Dana Kim, Head of Platform. 45 minutes on Zoom.
+- Structure: 5 min intro, 25 min technical (Postgres + API platform design), 10 min behavioral, 5 min your questions.
+- Dana cares a lot about correctness and incident handling. Bring a concrete incident story.
+- Tip: they love candidates who ask about the Multi-currency launch.
