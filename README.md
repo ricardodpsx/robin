@@ -59,8 +59,8 @@ It may ask again after each rebuild, unless you sign the app with your own ident
 
 1. Pick the window of your call. What comes out of it is the other person, what goes into your mic is
    you. Headphones help keep the two apart.
-2. If you want, say what the call is about, and point it to a folder with your notes, slides, resume or
-   job post. Robin reads them beforehand, so the hints can use your own stories and numbers.
+2. If you want, say what the call is about, and point it to a folder with your notes, slides or
+   reports. Robin reads them beforehand, so the hints can use your own facts and numbers.
 3. Press **Start**.
 
 It lives in the menu bar, under the bird icon.
