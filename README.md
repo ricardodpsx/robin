@@ -7,7 +7,7 @@ Robin is a small Mac app that helps me with that. It listens to the call and sho
 little floating window: the question I was just asked, a few keywords to get me going, and things I
 may be leaving out while I talk.
 
-<img src="docs/overlay.png" width="408" alt="The Robin overlay, showing a question, short answer hints, a don't-forget reminder and a question to ask back">
+<img src="docs/overlay-presentation.png" width="408" alt="The Robin overlay, showing a question, short answer hints, a don't-forget reminder and a question to ask back">
 
 ## What it shows
 
