@@ -27,6 +27,8 @@ enum Prompt {
         is on, a screenshot of the window ME is currently looking at (their active window) is attached \
         whenever it changes, with its app and title. It may be the call, a shared IDE/doc, a browser tab, \
         slides, or something unrelated; treat it as live context and use it when it bears on the conversation. \
+        A line may give ME's mouse pointer position: the latest one wins over the cursor drawn in an older \
+        screenshot. Use it when someone says "this", "here" or "that line"; otherwise ignore it. \
         While it is off, rely on the conversation and the briefing only. Transcripts come from \
         speech recognition, so expect misheard words; infer the intended term from context.
 

@@ -22,6 +22,7 @@ final class CaptureEngine: NSObject, SCStreamOutput, SCStreamDelegate {
 
     private var latestImage: CGImage?
     private var latestTitle = ""
+    private var latestWindowID: CGWindowID = 0
     private var frameVersion = 0              // bumps only when the picture or window visibly changes
     private var lastThumb: [UInt8] = []
 
@@ -106,6 +107,17 @@ final class CaptureEngine: NSObject, SCStreamOutput, SCStreamDelegate {
         return (jpeg, version, title)
     }
 
+    /// Where the mouse pointer is right now inside the last captured window (0…1 from its top-left),
+    /// or nil when it's outside that window or screenshots are off.
+    func pointer() -> CGPoint? {
+        let id = lock.withLock { latestImage == nil ? 0 : latestWindowID }
+        guard id != 0, let mouse = CGEvent(source: nil)?.location,
+              let info = (CGWindowListCopyWindowInfo(.optionIncludingWindow, id) as? [[String: Any]])?.first,
+              let dict = info[kCGWindowBounds as String] as? NSDictionary,
+              let b = CGRect(dictionaryRepresentation: dict), b.contains(mouse) else { return nil }
+        return CGPoint(x: (mouse.x - b.minX) / b.width, y: (mouse.y - b.minY) / b.height)
+    }
+
     // MARK: active window
 
     private func trackFrontmostApp() {
@@ -158,10 +170,10 @@ final class CaptureEngine: NSObject, SCStreamOutput, SCStreamDelegate {
         let cfg = SCStreamConfiguration()
         let (w, h) = scaledSize(filter)
         cfg.width = w; cfg.height = h
-        cfg.showsCursor = false
+        cfg.showsCursor = true
         guard let img = try? await SCScreenshotManager.captureImage(contentFilter: filter, configuration: cfg),
               screenshotSource != .off else { return }
-        store(img, title: Self.describe(window))
+        store(img, title: Self.describe(window), windowID: window.windowID)
     }
 
     private static func describe(_ w: SCWindow) -> String {
@@ -193,7 +205,7 @@ final class CaptureEngine: NSObject, SCStreamOutput, SCStreamDelegate {
         return px
     }
 
-    private func store(_ img: CGImage, title: String) {
+    private func store(_ img: CGImage, title: String, windowID: CGWindowID) {
         let thumb = Self.thumbnail(img)
         lock.withLock {
             let changed = title != latestTitle || lastThumb.count != thumb.count ||
@@ -201,6 +213,7 @@ final class CaptureEngine: NSObject, SCStreamOutput, SCStreamDelegate {
             if changed { frameVersion += 1; lastThumb = thumb }
             latestImage = img
             latestTitle = title
+            latestWindowID = windowID
         }
     }
 

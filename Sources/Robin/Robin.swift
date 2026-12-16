@@ -25,7 +25,7 @@ final class Robin {
 
         engine.active = false
         engine.frameProvider = { [capture] in
-            capture.latestFrame().map { HintEngine.Frame(jpeg: $0.jpeg, version: $0.version, title: $0.title) }
+            capture.latestFrame().map { HintEngine.Frame(jpeg: $0.jpeg, version: $0.version, title: $0.title, pointer: capture.pointer()) }
         }
         engine.onHintStart = { [store] _ in store.beginTurn() }
         engine.onHintUpdate = { [store] _, text in store.applyTurn(raw: text) }

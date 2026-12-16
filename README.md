@@ -3,9 +3,10 @@
 I'm forgetful, especially during presentations, meetings and interviews. I usually know the thing, I
 just don't remember to say it until the call is over.
 
-Robin is a small Mac app that helps me with that. It listens to the call and sees the active windows and where the mouse is, and shows short hints in a
-little floating window: the question I was just asked, a few keywords to get me going, and things I
-may be leaving out while I talk.
+Robin is a small Mac app that helps me with that. It listens to the call, and if I let it, also looks
+at the window I'm using and where my mouse is. Then it shows short hints in a little floating window:
+the question I was just asked, a few keywords to get me going, and things I may be leaving out while I
+talk.
 
 <img src="docs/overlay-presentation.png" width="408" alt="The Robin overlay, showing a question, short answer hints, a don't-forget reminder and a question to ask back">
 
@@ -26,12 +27,18 @@ If you want a full answer handed to you, this isn't the right app.**
 You need:
 
 - an Apple Silicon Mac with macOS 15 or later
-- the Xcode Command Line Tools (`xcode-select --install`)
 - an [Anthropic API key](https://platform.claude.com/), for the hints
 - a [Gemini API key](https://aistudio.google.com/apikey), for the transcription. Without one, Robin
   uses Apple's speech recognition.
 
-Put the keys in `~/.config/robin/config.json`:
+**1. Add your keys.** Create the settings file:
+
+```bash
+mkdir -p ~/.config/robin && touch ~/.config/robin/config.json && chmod 600 ~/.config/robin/config.json && open -e ~/.config/robin/config.json
+```
+
+Paste this in with your own keys, and save. They're stored in plain text; the command above makes the
+file readable only by you.
 
 ```json
 {
@@ -40,21 +47,30 @@ Put the keys in `~/.config/robin/config.json`:
 }
 ```
 
-They're stored in plain text, so make the file readable only by you:
+**2. Get the app.** Download the zip from the
+[latest release](https://github.com/ricardodpsx/robin/releases/latest), unzip it and move Robin to
+Applications.
+
+**3. Open it.** I don't have a paid Apple developer account, so the app isn't notarized and macOS will
+block it the first time. To allow it, go to System Settings → Privacy & Security, scroll down and click
+**Open Anyway**. If you'd rather not, build it yourself (below).
+
+macOS will then ask for Screen Recording (that's also how it hears the call's audio) and Microphone
+access. It may ask again when you update.
+
+<details>
+<summary>Building it yourself</summary>
+
+You need the Xcode Command Line Tools (`xcode-select --install`).
 
 ```bash
-chmod 600 ~/.config/robin/config.json
+git clone https://github.com/ricardodpsx/robin.git && cd robin && ./build.sh && open build/Robin.app
 ```
 
-Then build it and open it:
+macOS may ask for the permissions again after each rebuild, unless you sign the app with your own
+identity: `SIGN_IDENTITY="Apple Development: …" ./build.sh`.
 
-```bash
-./build.sh && open build/Robin.app
-```
-
-macOS will ask for Screen Recording (that's also how it hears the call's audio) and Microphone access.
-It may ask again after each rebuild, unless you sign the app with your own identity:
-`SIGN_IDENTITY="Apple Development: …" ./build.sh`.
+</details>
 
 ## Using it
 
@@ -73,8 +89,8 @@ It lives in the menu bar, under the bird icon.
 | ⌃⌥H | Show or hide the hints |
 | ⌃⌥C | Clear the hints |
 
-Seeing the screen is off by default. When it's on, Robin looks at whichever window you're using, which
-is handy if the questions are about some code or a slide.
+Seeing the screen is off by default. When it's on, Robin looks at whichever window you're using and
+where your mouse is pointing, which is handy if the questions are about some code or a slide.
 
 ## Good to know
 

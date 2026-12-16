@@ -8,7 +8,7 @@ import Foundation
 /// arrive while Claude is replying are batched into the next turn.
 @MainActor
 final class HintEngine {
-    struct Frame { let jpeg: Data; let version: Int; var title: String = "" }
+    struct Frame { let jpeg: Data; let version: Int; var title: String = ""; var pointer: CGPoint? = nil }
 
     /// Timing/trace events (used by the eval runner; the app ignores most of them).
     enum TraceEvent {
@@ -45,6 +45,7 @@ final class HintEngine {
     private(set) var busy = false
     private var lastFrameSent = -1
     private var forceScreenshot = false
+    private var lastPointerSent: CGPoint?
     private var contextTokens = 0
     private var recentLines: [String] = []
     private var turnCounter = 0
@@ -166,7 +167,8 @@ final class HintEngine {
         var content: [[String: Any]] = []
         var text = preface + lines.joined(separator: "\n")
         var screenshot = false
-        if let frame = frameProvider?(), frame.version != lastFrameSent || manual || forceScreenshot {
+        let frame = frameProvider?()
+        if let frame, frame.version != lastFrameSent || manual || forceScreenshot {
             forceScreenshot = false
             content.append(["type": "image",
                             "source": ["type": "base64", "media_type": "image/jpeg",
@@ -175,6 +177,11 @@ final class HintEngine {
             screenshot = true
             text += frame.title.isEmpty ? "\n(Screenshot: ME's active window.)"
                                         : "\n(Screenshot: ME's active window — \(frame.title).)"
+        }
+        // The pointer moves without changing the picture, so its position goes as text.
+        if let p = frame?.pointer, screenshot || lastPointerSent.map({ hypot($0.x - p.x, $0.y - p.y) > 0.03 }) ?? true {
+            text += "\n(ME's mouse pointer: \(Int(p.x * 100))% from the left, \(Int(p.y * 100))% from the top of that window.)"
+            lastPointerSent = p
         }
         content.append(["type": "text", "text": text])
         messages.append(["role": "user", "content": content])
